@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridgeline network health check, 1 March to 11 April 2025</title>
+<style>
+  @page { size: A4; margin: 11mm 13mm 9mm 13mm; }
+  :root {
+    --ink: #1d2326; --soft: #5b6469; --rule: #d9d4c7; --paper: #fbfaf6;
+    --bad: #b8432f; --fix: #d7a23a; --ok: #3d7a5a; --sky: #2f5d7c;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: #e9e6de; }
+  body {
+    margin: 0 auto; max-width: 182mm; padding: 10mm 0 12mm;
+    font: 9.1pt/1.36 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    color: var(--ink);
+  }
+  .sheet { background: var(--paper); padding: 9mm 10mm 8mm; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+  @media print {
+    html { background: none; }
+    body { padding: 0; max-width: none; }
+    .sheet { box-shadow: none; padding: 0; background: none; }
+  }
+  .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           border-bottom: 2px solid var(--ink); padding-bottom: 2mm; }
+  header h1 { font-size: 17pt; margin: 0; font-weight: normal; letter-spacing: -.2px; }
+  header .meta { font: 8pt "Helvetica Neue", Arial, sans-serif; color: var(--soft); text-align: right; }
+  .lede { margin: 2.5mm 0 3mm; font-size: 9.9pt; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 4mm; }
+  .ans { border-top: 1px solid var(--ink); padding-top: 2mm; }
+  .ans .q { font: 700 7.6pt "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--soft); }
+  .ans .a { font-size: 12pt; line-height: 1.22; margin: 1mm 0 1.5mm; }
+  .ans p { margin: 0 0 1.2mm; }
+  h2 { font: 700 7.6pt "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em;
+       text-transform: uppercase; color: var(--soft); margin: 2.6mm 0 1mm;
+       border-top: 1px solid var(--rule); padding-top: 2mm; }
+  .tl { width: 100%; height: auto; display: block; }
+  .tl .grid { stroke: var(--rule); stroke-width: .6; }
+  .tl .base { stroke: #cfd6cf; stroke-width: 1.2; }
+  .tl .wk { font: 7pt "Helvetica Neue", Arial, sans-serif; fill: var(--soft); }
+  .tl .sid { font: 700 7.6pt "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+  .tl .snm { font: 7.4pt "Helvetica Neue", Arial, sans-serif; fill: var(--soft); }
+  .tl .ex { fill: var(--bad); }
+  .tl .fx { fill: var(--fix); }
+  .tl .lbl { font: 6.6pt "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+  .tl .lblin { font: 700 6.4pt "Helvetica Neue", Arial, sans-serif; fill: #fff; }
+  .tl .vis { fill: var(--sky); }
+  .key { font: 7.4pt "Helvetica Neue", Arial, sans-serif; color: var(--soft); margin: .5mm 0 0; }
+  .key i { display: inline-block; width: 9px; height: 7px; border-radius: 1px; margin: 0 3px 0 9px; vertical-align: baseline; }
+  .key i.tri { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent;
+               border-bottom: 6px solid var(--sky); border-radius: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.2pt; line-height: 1.3; }
+  td { padding: .7mm 1.5mm .7mm 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  td.s { font: 700 8pt "Helvetica Neue", Arial, sans-serif; width: 9mm; }
+  td.v { width: 22mm; font: 700 7.6pt "Helvetica Neue", Arial, sans-serif; }
+  .use { color: var(--ok); } .part { color: var(--bad); } .fixd { color: #a0711b; }
+  .cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 6mm; }
+  ol { margin: 0; padding-left: 4.5mm; } li { margin-bottom: .8mm; }
+  .small { font-size: 8pt; color: var(--soft); }
+  footer { margin-top: 3mm; border-top: 1px solid var(--rule); padding-top: 1.5mm;
+           font: 7.2pt/1.35 "Helvetica Neue", Arial, sans-serif; color: var(--soft); }
+  b.k { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <h1>Ridgeline network: is the data fit to use?</h1>
+  <div class="meta">Health check of 8 stations, 1 March to 11 April 2025<br>For the coordinator, Monday</div>
+</header>
+
+<p class="lede">Most of the six weeks is good. I found ten real problems. Five I could fix from the desk,
+because the cause is known and the size can be measured. Four have to be left out of the summary, and one is a
+stretch with no data at all. Only one station needs a visit to <i>stop</i> the damage.</p>
+
+<div class="answers">
+  <div class="ans">
+    <div class="q">1 · Spring climate summary</div>
+    <div class="a">Use all eight stations. Leave out four stretches, and use the corrected files for the rest.</div>
+    <p>Leave out: <b class="k">Foothills Garden temperature from 17&nbsp;March</b> and its <b class="k">rain from 23&nbsp;March to 2&nbsp;April</b>,
+    <b class="k">Valley Library temperature 18–21&nbsp;March</b> (plus four single bad readings), and
+    <b class="k">Eastside Rec humidity 7–11&nbsp;March</b>. Plains Grange has no data for 16–17&nbsp;March.
+    Do not fill it in.</p>
+  </div>
+  <div class="ans">
+    <div class="q">2 · Where the technician goes</div>
+    <div class="a">Foothills Community Garden (S04).</div>
+    <p>Its thermometer reads too warm in sunshine, and the error has grown every week since the post was
+    repainted. By 11&nbsp;April it was about 4&nbsp;°C too warm on sunny afternoons. No calculation can undo that, so every
+    sunny day until it's fixed is lost. The rain gauge there also needs a test after it was blocked.</p>
+  </div>
+</div>
+
+<h2>What went wrong, and when</h2>
+<svg viewBox="0 0 690 224" xmlns="http://www.w3.org/2000/svg" class="tl">
+<line x1="118.0" y1="20" x2="118.0" y2="204" class="grid"/>
+<text x="121.0" y="16" class="wk">1 Mar</text>
+<line x1="211.3" y1="20" x2="211.3" y2="204" class="grid"/>
+<text x="214.3" y="16" class="wk">8 Mar</text>
+<line x1="304.7" y1="20" x2="304.7" y2="204" class="grid"/>
+<text x="307.7" y="16" class="wk">15 Mar</text>
+<line x1="398.0" y1="20" x2="398.0" y2="204" class="grid"/>
+<text x="401.0" y="16" class="wk">22 Mar</text>
+<line x1="491.3" y1="20" x2="491.3" y2="204" class="grid"/>
+<text x="494.3" y="16" class="wk">29 Mar</text>
+<line x1="584.7" y1="20" x2="584.7" y2="204" class="grid"/>
+<text x="587.7" y="16" class="wk">5 Apr</text>
+<line x1="678.0" y1="20" x2="678.0" y2="204" class="grid"/>
+<text x="0" y="35" class="sid">S01</text><text x="28" y="35" class="snm">Saddle Ridge Hut</text>
+<line x1="118" y1="31" x2="678" y2="31" class="base"/>
+<path d="M140.8 38 l-3 5 h6 z" class="vis"/>
+<path d="M527.4 38 l-3 5 h6 z" class="vis"/>
+<text x="0" y="58" class="sid">S02</text><text x="28" y="58" class="snm">North Mesa School</text>
+<line x1="118" y1="54" x2="678" y2="54" class="base"/>
+<rect x="394.3" y="49" width="283.7" height="10" rx="1.5" class="fx"/>
+<text x="396.3" y="57.3" class="lblin">pressure</text>
+<path d="M394.1 61 l-3 5 h6 z" class="vis"/>
+<text x="0" y="81" class="sid">S03</text><text x="28" y="81" class="snm">Valley Library</text>
+<line x1="118" y1="77" x2="678" y2="77" class="base"/>
+<rect x="179.3" y="72" width="2.5" height="10" rx="1.5" class="ex"/>
+<rect x="266.7" y="72" width="2.5" height="10" rx="1.5" class="ex"/>
+<rect x="348.0" y="72" width="44.5" height="10" rx="1.5" class="ex"/>
+<rect x="557.0" y="72" width="2.5" height="10" rx="1.5" class="ex"/>
+<rect x="630.1" y="72" width="2.5" height="10" rx="1.5" class="ex"/>
+<text x="184.8" y="80.3" class="lbl">temp</text>
+<path d="M194.1 84 l-3 5 h6 z" class="vis"/>
+<path d="M647.4 84 l-3 5 h6 z" class="vis"/>
+<text x="0" y="104" class="sid">S04</text><text x="28" y="104" class="snm">Foothills Garden</text>
+<line x1="118" y1="100" x2="678" y2="100" class="base"/>
+<rect x="331.3" y="95" width="346.7" height="10" rx="1.5" class="ex"/>
+<rect x="414.7" y="95" width="139.3" height="10" rx="1.5" class="ex"/>
+<rect x="553.6" y="95" width="2.5" height="10" rx="1.5" class="ex"/>
+<text x="333.3" y="103.3" class="lblin">temp</text>
+<text x="416.7" y="103.3" class="lblin">rain</text>
+<path d="M314.1 107 l-3 5 h6 z" class="vis"/>
+<path d="M554.1 107 l-3 5 h6 z" class="vis"/>
+<text x="0" y="127" class="sid">S05</text><text x="28" y="127" class="snm">Eastside Rec</text>
+<line x1="118" y1="123" x2="678" y2="123" class="base"/>
+<rect x="204.7" y="118" width="46.8" height="10" rx="1.5" class="ex"/>
+<text x="254.4" y="126.3" class="lbl">humidity</text>
+<path d="M247.4 130 l-3 5 h6 z" class="vis"/>
+<text x="0" y="150" class="sid">S06</text><text x="28" y="150" class="snm">South Hills Fire</text>
+<line x1="118" y1="146" x2="678" y2="146" class="base"/>
+<rect x="433.6" y="141" width="244.4" height="10" rx="1.5" class="fx"/>
+<text x="435.6" y="149.3" class="lblin">all</text>
+<path d="M434.1 153 l-3 5 h6 z" class="vis"/>
+<text x="0" y="173" class="sid">S07</text><text x="28" y="173" class="snm">Riverbend Farm</text>
+<line x1="118" y1="169" x2="678" y2="169" class="base"/>
+<rect x="460.0" y="164" width="218.0" height="10" rx="1.5" class="fx"/>
+<text x="462.0" y="172.3" class="lblin">wind</text>
+<path d="M460.8 176 l-3 5 h6 z" class="vis"/>
+<text x="0" y="196" class="sid">S08</text><text x="28" y="196" class="snm">Plains Grange</text>
+<line x1="118" y1="192" x2="678" y2="192" class="base"/>
+<rect x="325.8" y="187" width="19.8" height="10" rx="1.5" class="ex"/>
+<rect x="584.7" y="187" width="13.3" height="10" rx="1.5" class="fx"/>
+<text x="348.6" y="195.3" class="lbl">all</text>
+<path d="M340.8 199 l-3 5 h6 z" class="vis"/>
+<path d="M594.1 199 l-3 5 h6 z" class="vis"/>
+</svg>
+
+<div class="key"><i style="background:var(--bad)"></i>leave out of the summary
+  <i style="background:var(--fix)"></i>fixed from the desk, use the corrected data
+  <i class="tri"></i>volunteer visit in the notebook</div>
+
+<div class="cols">
+<div>
+<h2>Station by station</h2>
+<table>
+<tr><td class="s">S01</td><td class="v use">Use as is</td><td>Snowed in on 31&nbsp;March, but data kept coming and agrees with the others.</td></tr>
+<tr><td class="s">S02</td><td class="v fixd">Use, corrected</td><td>The board swapped on 21&nbsp;March reads 6.5&nbsp;hPa high; the old one was right. (The teacher was likely comparing with sea-level pressure on the news.)</td></tr>
+<tr><td class="s">S03</td><td class="v part">Use, minus 3 days</td><td>Temperature froze at 6.5&nbsp;°C for 80 hours, and gave four impossible readings (−40 and 85&nbsp;°C).</td></tr>
+<tr><td class="s">S04</td><td class="v part">Temp &amp; rain out</td><td>Warm in sunshine since about 17&nbsp;March. The blocked gauge missed the 29–30&nbsp;March storm, then cleaning released 33&nbsp;mm in half an hour. That was not rain.</td></tr>
+<tr><td class="s">S05</td><td class="v part">Use, minus 4 days</td><td>Humidity stuck at 100–105% (the children were right). It recovered by itself on 11&nbsp;March. The address sheet has it 20&nbsp;km south of where its GPS puts it, so the map needs fixing.</td></tr>
+<tr><td class="s">S06</td><td class="v fixd">Use, corrected</td><td>After the battery swap the logger clock ran on local time, six hours behind UTC. The screen looked "right" for that reason.</td></tr>
+<tr><td class="s">S07</td><td class="v fixd">Use, corrected</td><td>The new anemometer reports metres per second. Wind since 26&nbsp;March × 3.6.</td></tr>
+<tr><td class="s">S08</td><td class="v fixd">Use, corrected</td><td>36 hours lost when the SIM ran out. 5&nbsp;April was sent twice, so the copy was removed.</td></tr>
+</table>
+</div>
+<div>
+<h2>The technician's hour at Foothills Garden</h2>
+<ol>
+  <li><b>First, before touching anything:</b> hold a shaded hand thermometer next to the shield for five
+  minutes and compare it with the logger's reading. That tells you whether it is the sensor or its housing.</li>
+  <li>Look at the shield's slats. Has paint bridged the gaps, or is fresh white paint on the post or fence
+  bouncing sun up into it? Is anything growing around it? Clean or replace the shield, and keep it clear of the painted post.</li>
+  <li>Pour a measured jug of water slowly into the cleaned gauge and check the logger counts the right number of 0.2&nbsp;mm tips for it. Fit a leaf guard.</li>
+  <li>Write the time of each step in the notebook, in UTC.</li>
+</ol>
+<p class="small"><b>Why not Valley Library (S03)?</b> It is the runner-up. Its thermometer fails now and then,
+but for most of the period it reads fine, and the bad stretches are easy to spot and drop. Foothills Garden is
+wrong every sunny day and getting worse.</p>
+<h2>No visit needed</h2>
+<p class="small">The South Hills volunteer can set the logger to UTC, or switch on GPS time sync. Plains Grange needs
+its SIM put on automatic top-up. North Mesa's pressure board can be calibrated whenever the kit turns up, because
+until then the correction holds.</p>
+</div>
+</div>
+
+<footer>How this was checked: each station was compared with the other seven at the same moment, allowing for height, and
+each logger clock against its own GPS time. All 20 decisions, with evidence and exact corrections, are in flags.csv. That includes five
+"keep" entries for readings that look odd but are real, such as 100% humidity in the 30–31&nbsp;March fog. The spider webs at Valley
+Library and the snow on the Saddle Ridge panel left no mark on the data.</footer>
+</div>
+</body>
+</html>
