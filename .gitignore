@@ -1,0 +1,9 @@
+# data pack must not be committed
+data/
+gps/
+*.nmea
+ridgeline_data_pack*/
+*.zip
+stations.csv
+maintenance_log.md
+__pycache__/
