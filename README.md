@@ -1,6 +1,6 @@
 Mohit Hingase
 mohithingase04@gmail.com
-Video: VIDEO_LINK_HERE
+Video: https://github.com/MOHIT247ij/mohit-hingase/blob/main/mohit_aeron_video.mp4
 Run: python checker.py /path/to/ridgeline_data_pack
 
 # Ridgeline network data checker
