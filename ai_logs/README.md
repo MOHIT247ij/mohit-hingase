@@ -1,6 +1,6 @@
 # AI logs
 
-**Full, unedited chat export (Claude):** CHAT_SHARE_LINK_HERE
+**Full, unedited chat export (Claude):** https://claude.ai/share/a38f7d75-ebcf-405f-a5fd-2562af7e4c5f
 
 This export is the record. The chat was mostly in Hinglish (Hindi + English). Below is an English
 summary of the same session to make it easier to read. It was written by Claude from the chat, and it
@@ -9,7 +9,6 @@ leaves nothing out on purpose. If the summary and the export ever disagree, the 
 ## Tools used
 
 - Claude (claude.ai, Claude Opus 5.5) in one long session, 28–29 Nov 2026
-- Other AI tools (ChatGPT, Gemini, etc.): OTHER_AI_TOOLS_HERE
 
 ## Summary of the session, in order
 
